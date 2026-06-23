@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบเทคโนโลยีสารสนเทศ รองรับ สลาก กอช.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --secondary-blue: #0084ff;
+            --nsf-red: #d90429;
+            --bg-light: #f8f9fa;
+            --text-dark: #2b2d42;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header Section */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .tagline {
+            display: inline-block;
+            margin-top: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+            border-left: 5px solid var(--nsf-red);
+            padding-left: 15px;
+            font-weight: 600;
+        }
+
+        /* Grid Layouts */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        /* Cards Style */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border-top: 4px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card.blue-top { border-top-color: var(--secondary-blue); }
+        .card.red-top { border-top-color: var(--nsf-red); }
+
+        .card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Stat Counter Card */
+        .stat-container {
+            background: linear-gradient(135deg, #ffffff, #eef5ff);
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-blue);
+            margin: 10px 0;
+        }
+
+        /* Tech Infrastructure List */
+        .tech-list {
+            list-style: none;
+        }
+
+        .tech-list li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        .tech-list li::before {
+            content: "\f00c";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: #2ec4b6;
+        }
+
+        /* Custom Table Style */
+        .table-responsive {
+            overflow-x: auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 15px 20px;
+            font-weight: 500;
+        }
+
+        td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eef2f5;
+            vertical-align: top;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) { background-color: #fcfdfe; }
+
+        /* Badge Style */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background-color: #e1f0ff;
+            color: var(--primary-blue);
+        }
+
+        /* Target Metrics Section */
+        .metric-badge-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .metric-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #eef2f5;
+        }
+
+        .metric-val {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--nsf-red);
+        }
+
+        .metric-lbl {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+
+        footer {
+            background: #2b2d42;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <p><i class="fa-solid fa-landmark"></i> กระทรวงการคลัง | กองทุนการออมแห่งชาติ (กอช.) [cite: 1]</p>
+        <h1>ระบบเทคโนโลยีสารสนเทศ รองรับ สลาก กอช. [cite: 2]</h1>
+        <div class="tagline">“คุณออม รัฐช่วยออม คุณได้บำนาญ” [cite: 4]</div>
+    </header>
+
+    <div class="container">
+
+        <div class="grid-3">
+            <div class="card stat-container">
+                <h3><i class="fa-solid fa-download"></i> ยอดดาวน์โหลดแอปพลิเคชัน</h3>
+                <div class="stat-number">1,270,855</div>
+                <p>ครั้ง (ข้อมูล ณ มิ.ย. 2568) [cite: 32]</p>
+            </div>
+            <div class="card stat-container">
+                <h3><i class="fa-solid fa-ticket"></i> ปริมาณจำหน่ายสลาก</h3>
+                <div class="stat-number">5,000,000</div>
+                <p>ฉบับ / งวด [cite: 215]</p>
+            </div>
+            <div class="card stat-container">
+                <h3><i class="fa-solid fa-bolt"></i> รองรับ Peak Attempt สูงสุด</h3>
+                <div class="stat-number">1,000,000</div>
+                <p>รายการ / วินาที [cite: 216]</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">โครงสร้างระบบงานหลัก (Core Systems) [cite: 78, 79]</h2>
+        <div class="grid-3">
+            <div class="card blue-top">
+                <h3><i class="fa-solid fa-cubes"></i> ระบบบริหารจัดการสลาก กอช.</h3>
+                <p>ระบบหลังบ้านในการควบคุม จัดสรร และบริหารจัดการสลากดิจิทัลเพื่อการดำรงชีพในยามชราภาพอย่างครบวงจร[cite: 78].</p>
+            </div>
+            <div class="card blue-top">
+                <h3><i class="fa-solid fa-id-card"></i> ระบบทะเบียนสมาชิกผู้ซื้อสลาก</h3>
+                <p>ระบบคัดกรอง ตรวจสอบสิทธิสัญชาติไทย และช่วงอายุตามเกณฑ์ (อายุ 15 ปีขึ้นไป) เชื่อมโยงข้อมูลกับกรมการปกครอง[cite: 75, 85, 147].</p>
+            </div>
+            <div class="card blue-top">
+                <h3><i class="fa-solid fa-code"></i> ชุดคำสั่ง API สำหรับสลาก กอช.</h3>
+                <p>Open API สำหรับเชื่อมโยงกับเครือข่ายพันธมิตรและธนาคารพาณิชย์ เพื่อกระจายช่องทางการขายและลดความหนาแน่น[cite: 79, 174, 189].</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">สถาปัตยกรรมระบบเพื่อความเสถียร (System Stability) [cite: 152]</h2>
+        <div class="grid-2">
+            <div class="card red-top">
+                <h3><i class="fa-cloud"></i> Cloud Infrastructure & Microservices [cite: 154, 161]</h3>
+                <ul class="tech-list">
+                    <li><strong>Hyper-scale Cloud:</strong> รองรับข้อมูลขนาดใหญ่ ปรับขยายความจุอัตโนมัติ (Auto-Scale)[cite: 157].</li>
+                    <li><strong>Microservice Architecture:</strong> แยกการทำงานแต่ละส่วนเป็นอิสระต่อกัน จัดการด้วย Container[cite: 161].</li>
+                    <li><strong>Cache Database:</strong> ใช้ฐานข้อมูลความเร็วสูงเก็บข้อมูลที่ถูกเรียกซ้ำบ่อย ๆ เพื่อความรวดเร็ว[cite: 162].</li>
+                    <li><strong>Network interface (MPLS):</strong> วงจรสื่อสารข้อมูลเสถียร ประสิทธิภาพสูง ปลอดภัยสูงสุด[cite: 160].</li>
+                </ul>
+            </div>
+            <div class="card red-top">
+                <h3><i class="fa-solid fa-shield-halved"></i> ไซเบอร์ซีคิวริตี้ & ความโปร่งใส [cite: 247, 279]</h3>
+                <ul class="tech-list">
+                    <li><strong>การป้องกันโจมตี:</strong> ติดตั้ง Web Application Firewall รองรับ HTTP DoS Attack[cite: 252, 253].</li>
+                    <li><strong>การปกป้องข้อมูล:</strong> ทำ Data Encryption และ Data Masking ป้องกันข้อมูลส่วนบุคคล[cite: 260].</li>
+                    <li><strong>ความโปร่งใส:</strong> ออกรางวัลโดยสำนักงานสลากกินแบ่งรัฐบาล (GLO) มาตรฐาน ISO 9001:2015[cite: 281].</li>
+                    <li><strong>การตรวจสอบ:</strong> บันทึก Audit Log ทุกขั้นตอน และตรวจสอบระบบโดยผู้เชี่ยวชาญทั้งภายในและภายนอก (IT Audit)[cite: 281, 283].</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-title">แผนรับมือและการเตรียมความพร้อมให้บริการ [cite: 84]</h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 30%">ประเด็นข้อควรระวัง [cite: 85]</th>
+                        <th>แนวทางและปัจจัยบริหารจัดการ [cite: 85]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>เสถียรภาพของระบบ</strong><br><span class="badge">System Integration</span></td>
+                        <td>
+                            • ออกแบบระบบแบบแยกศูนย์ข้อมูลหลัก (DC Site) และศูนย์ข้อมูลสำรอง (DR Site) คนละพื้นที่ เพื่อลดความเสี่ยงภัยพิบัติ[cite: 158].<br>
+                            • จัดทำสภาพแวดล้อมระบบแยกชัดเจน: Development, UAT และ Production[cite: 173].
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>การรับมือช่วงที่มีการใช้งานหนาแน่น</strong><br><span class="badge">High Traffic Management</span></td>
+                        <td>
+                            • กระจายโหลดแอปพลิเคชันโดยเปิดให้ลงทะเบียนเปิดบัญชีล่วงหน้าก่อนวันจำหน่ายจริง 1-2 เดือน[cite: 190, 194].<br>
+                            • นำระบบคิว (Queue Process) มาจัดลำดับการทำงานเมื่อมีผู้ซื้อสลากพร้อมกันจำนวนมาก[cite: 202].<br>
+                            • แยกกระบวนการประมวลผลนำจ่ายเงินรางวัลออกจากระบบหน้าแอปหลัก เพื่อลดโหลดระบบ[cite: 238].
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>กระบวนการทดสอบระบบ</strong><br><span class="badge">Software Engineering</span></td>
+                        <td>
+                            • ทดสอบแบบครบวงจร ตั้งแต่ Functional Testing, Integration Testing ไปจนถึงสภาวะวิกฤต[cite: 171, 172].<br>
+                            • ทำการทดสอบสมรรถนะเชิงลึก: Baseline Testing, Spike Testing, Endurance/Soak Testing และ Stress Testing[cite: 176, 177, 178].
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card" style="margin-bottom: 40px;">
+            <h3><i class="fa-solid fa-clock"></i> การประเมินระยะเวลาการทำรายการซื้อสลาก (User Behavior Assessment) [cite: 213]</h3>
+            <div class="metric-badge-grid">
+                <div class="metric-item">
+                    <div class="metric-val">5 นาที [cite: 217]</div>
+                    <div class="metric-lbl">เวลาเฉลี่ยในการเลือกซื้อสลาก (ไม่รวมชำระเงิน) [cite: 217]</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-val">10 นาที [cite: 219]</div>
+                    <div class="metric-lbl">เวลาเฉลี่ยในกระบวนการชำระเงินสูงสุด [cite: 218, 219]</div>
+                </div>
+            </div>
+            <p style="margin-top: 15px; font-size: 0.9rem; color: #6c757d; text-align: center;">
+                * มีระบบจองสลากตามคำสั่งซื้อชั่วคราว และจะทำการคืนสลากเข้าสู่ระบบทันทีหากผู้ซื้อไม่ชำระเงินในเวลาที่กำหนด [cite: 220]
+            </p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 กองทุนการออมแห่งชาติ (กอช.) - ระบบเทคโนโลยีสารสนเทศเพื่อการจัดการสลากออมทรัพย์เพื่อการดำรงชีพในยามชราภาพ [cite: 1, 2, 5]</p>
+    </footer>
+
+</body>
+</html>
